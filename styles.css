@@ -3,20 +3,43 @@
 }
 
 html {
-  font-family: 'Jost', sans-serif;
+  font-family: "Google Sans Flex", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings:
+    "slnt" 0,
+    "wdth" 100,
+    "ROND" 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 body {
   margin: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 header {
+  height: 5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
   padding: 0.5rem;
   background-color: #880017;
   color: white;
   text-align: center;
   margin-bottom: 2rem;
+}
+
+header h1 {
+  margin: 0;
 }
 
 section {
@@ -37,14 +60,29 @@ section {
   background-color: #00a876;
   width: 100%;
   height: 100%;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.enraged-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  background-color: #d32f2f;
+  border-radius: 999px;
+  vertical-align: middle;
 }
 
 .container {
+  position: relative;
   text-align: center;
   padding: 0.5rem;
   margin: 1rem auto;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
   border-radius: 12px;
+  transition: box-shadow 0.25s ease;
 }
 
 #monster h2,
@@ -58,6 +96,7 @@ section {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  margin-top: 2.5rem;
 }
 
 button {
@@ -71,6 +110,11 @@ button {
   width: 12rem;
   cursor: pointer;
   box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.26);
+  transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
 }
 
 button:focus {
@@ -92,28 +136,104 @@ button:disabled {
   cursor: not-allowed;
 }
 
-#log ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.is-hit {
+  animation: hitShake 0.32s ease;
+  box-shadow: 0 2px 12px rgba(211, 47, 47, 0.45);
 }
 
-#log li {
-  margin: 0.5rem 0;
+.is-healed {
+  animation: healPulse 0.4s ease;
 }
 
-.log--player {
-  color: #7700ff;
+.enraged-badge {
+  animation: enragedPulse 1.4s ease-in-out infinite;
 }
 
-.log--monster {
-  color: #da8d00;
+.combat-popup {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.85rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  pointer-events: none;
+  animation: floatUpFade 0.55s ease-out forwards;
 }
 
-.log--damage {
-  color: red;
+.popup--damage {
+  color: #d32f2f;
 }
 
-.log--heal {
-  color: green;
+.popup--crit {
+  color: #b71c1c;
+  font-size: 1.05rem;
+}
+
+.popup--heal {
+  color: #00a876;
+}
+
+@keyframes hitShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes healPulse {
+  0% {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
+  }
+  50% {
+    box-shadow: 0 2px 14px rgba(0, 168, 118, 0.5);
+  }
+  100% {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
+  }
+}
+
+@keyframes enragedPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .healthbar__value,
+  .container,
+  button {
+    transition: none;
+  }
+
+  .is-hit,
+  .is-healed,
+  .enraged-badge,
+  .combat-popup {
+    animation: none;
+  }
 }
